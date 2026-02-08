@@ -13,7 +13,7 @@ const Settings = () => {
   const navigate = useNavigate();
   const { theme, updateTheme } = useTheme();
   const [localTheme, setLocalTheme] = useState({
-    primary_color: '#E4E4E7',
+    primary_color: '#DDD6FE',
     border_radius: 12,
     font_heading: 'Manrope'
   });
