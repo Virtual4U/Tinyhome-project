@@ -289,4 +289,4 @@ const TasksPage = ({ projectId }) => {
   );
 };
 
-export default TasksTab;
+export default TasksPage;
