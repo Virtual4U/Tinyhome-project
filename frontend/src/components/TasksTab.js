@@ -205,6 +205,9 @@ const TasksTab = ({ projectId }) => {
         <DialogContent data-testid="task-dialog">
           <DialogHeader>
             <DialogTitle>{editingTask ? 'Edit Task' : 'Create Task'}</DialogTitle>
+            <DialogDescription>
+              {editingTask ? 'Update task details' : 'Add a new task to your project'}
+            </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
