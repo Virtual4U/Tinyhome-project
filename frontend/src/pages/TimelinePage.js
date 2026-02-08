@@ -13,7 +13,7 @@ import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSam
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-const TimelineTab = ({ projectId }) => {
+const TimelinePage = ({ projectId }) => {
   const [milestones, setMilestones] = useState([]);
   const [tasks, setTasks] = useState([]);
   const [showDialog, setShowDialog] = useState(false);
