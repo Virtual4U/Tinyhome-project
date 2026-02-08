@@ -162,6 +162,7 @@ const AgendaTab = ({ projectId }) => {
         <DialogContent data-testid="agenda-dialog">
           <DialogHeader>
             <DialogTitle>Create Agenda Item</DialogTitle>
+            <DialogDescription>Schedule a meeting, deadline, or event for your project</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
