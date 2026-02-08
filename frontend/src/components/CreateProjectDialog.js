@@ -54,6 +54,7 @@ const CreateProjectDialog = ({ open, onOpenChange, onCreated }) => {
       <DialogContent data-testid="create-project-dialog">
         <DialogHeader>
           <DialogTitle>Create New Project</DialogTitle>
+          <DialogDescription>Add a new project to your workspace</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
