@@ -304,4 +304,4 @@ const TimelinePage = ({ projectId }) => {
   );
 };
 
-export default TimelineTab;
+export default TimelinePage;
