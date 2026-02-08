@@ -4,9 +4,8 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { Toaster } from './components/ui/sonner';
 import AuthPage from './pages/AuthPage';
-import Dashboard from './pages/Dashboard';
-import ProjectDetail from './pages/ProjectDetail';
-import Settings from './pages/Settings';
+import ProjectSetup from './pages/ProjectSetup';
+import ProjectLayout from './pages/ProjectLayout';
 import './App.css';
 
 const ProtectedRoute = ({ children }) => {
@@ -29,9 +28,8 @@ const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/auth" element={user ? <Navigate to="/" replace /> : <AuthPage />} />
-      <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-      <Route path="/project/:id" element={<ProtectedRoute><ProjectDetail /></ProtectedRoute>} />
-      <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
+      <Route path="/setup" element={<ProtectedRoute><ProjectSetup /></ProtectedRoute>} />
+      <Route path="/*" element={<ProtectedRoute><ProjectLayout /></ProtectedRoute>} />
     </Routes>
   );
 };
