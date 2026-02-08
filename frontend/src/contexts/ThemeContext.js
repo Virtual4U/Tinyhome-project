@@ -16,7 +16,7 @@ export const useTheme = () => {
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState({
-    primary_color: '#E4E4E7',
+    primary_color: '#DDD6FE',
     border_radius: 12,
     font_heading: 'Manrope'
   });

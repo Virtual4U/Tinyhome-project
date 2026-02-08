@@ -63,8 +63,8 @@ const AuthPage = () => {
       >
         <div className="glass-effect border border-border/50 rounded-xl p-8 shadow-xl">
           <div className="text-center mb-8">
-            <h1 className="text-4xl font-extrabold tracking-tight mb-2">Flux Architect</h1>
-            <p className="text-sm text-muted-foreground tracking-widest uppercase">Project Management</p>
+            <h1 className="text-4xl font-extrabold tracking-tight mb-2">Project Ready</h1>
+            <p className="text-sm text-muted-foreground tracking-widest uppercase">Dedicated Project Management</p>
           </div>
 
           <Tabs defaultValue="login" className="w-full" onValueChange={(val) => setIsLogin(val === 'login')}>
