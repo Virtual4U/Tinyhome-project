@@ -103,7 +103,7 @@ const TimelinePage = ({ projectId }) => {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-2xl font-bold">Timeline</h2>
+          <h2 className="text-3xl font-bold">Project Timeline</h2>
           <p className="text-sm text-muted-foreground">Calendar view with milestones</p>
         </div>
         <Button data-testid="add-milestone-btn" onClick={() => setShowDialog(true)}>
