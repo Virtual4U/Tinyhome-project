@@ -236,6 +236,7 @@ const TimelineTab = ({ projectId }) => {
         <DialogContent data-testid="milestone-dialog">
           <DialogHeader>
             <DialogTitle>Create Milestone</DialogTitle>
+            <DialogDescription>Add a new milestone to your project timeline</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
