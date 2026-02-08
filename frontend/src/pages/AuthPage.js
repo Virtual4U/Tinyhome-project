@@ -117,10 +117,13 @@ const AuthPage = () => {
                     {loading ? 'Logging in...' : 'Login'}
                   </Button>
                 </motion.form>
-              </TabsContent>
+              </AnimatePresence>
+            </TabsContent>
 
-              <TabsContent value="register" key="register">
+            <TabsContent value="register">
+              <AnimatePresence mode="wait">
                 <motion.form
+                  key="register-form"
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
@@ -173,8 +176,8 @@ const AuthPage = () => {
                     {loading ? 'Creating account...' : 'Create Account'}
                   </Button>
                 </motion.form>
-              </TabsContent>
-            </AnimatePresence>
+              </AnimatePresence>
+            </TabsContent>
           </Tabs>
         </div>
       </motion.div>
