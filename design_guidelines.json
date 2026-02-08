@@ -1,0 +1,180 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "Flux Architect",
+      "metaphor": "The Digital Atelier",
+      "description": "A precision workspace that blends Swiss Brutalist structure with organic customizability. It feels like a physical workbench—tactile, organized, and ready for craft.",
+      "emotional_tone": "Focus, Clarity, Mastery, Calm",
+      "visual_style": "Soft Utility x High-Contrast",
+      "theme_strategy": "Smart Hybrid (Dark Mode Default for Focus, Light Mode for Planning)"
+    },
+    "typography": {
+      "font_family": {
+        "heading": "Manrope, sans-serif",
+        "body": "DM Sans, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "weights": {
+        "heading": "600 (SemiBold) or 800 (ExtraBold)",
+        "body": "400 (Regular) and 500 (Medium)"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-5xl tracking-tight font-extrabold",
+        "h2": "text-3xl tracking-tight font-bold",
+        "h3": "text-2xl tracking-tight font-semibold",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed",
+        "caption": "text-xs tracking-widest uppercase font-medium text-muted-foreground"
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=DM+Sans:opsz,wght@9..40,400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      ]
+    },
+    "colors": {
+      "palette_name": "Obsidian & Clay",
+      "base": {
+        "background": "#09090B",
+        "foreground": "#FAFAFA",
+        "card": "#121214",
+        "card_foreground": "#FAFAFA",
+        "border": "#27272A"
+      },
+      "primary": {
+        "default": "#E4E4E7",
+        "foreground": "#18181B",
+        "description": "A soft, off-white zinc that feels like raw metal. Avoids the generic 'SaaS Blue'."
+      },
+      "accents": {
+        "success": "#A1E3CB",
+        "warning": "#FDE68A",
+        "error": "#FDA4AF",
+        "info": "#BAE6FD"
+      },
+      "customization_rules": {
+        "allow_user_override": true,
+        "css_variables": [
+          "--primary",
+          "--primary-foreground",
+          "--radius",
+          "--font-heading"
+        ]
+      },
+      "forbidden_colors": [
+        "#7351B7",
+        "#1B93A4",
+        "#000000",
+        "#808080"
+      ]
+    },
+    "layout": {
+      "grid_system": "Bento Grid (Asymmetric)",
+      "spacing": {
+        "container_padding": "p-6 md:p-12",
+        "element_gap": "gap-6",
+        "section_gap": "gap-12"
+      },
+      "containers": {
+        "dashboard_card": "bg-card border border-border/50 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300",
+        "sidebar": "bg-background/95 backdrop-blur-xl border-r border-border w-64 hidden md:flex flex-col",
+        "main_content": "flex-1 overflow-y-auto bg-background"
+      },
+      "z_index": {
+        "toast": 50,
+        "modal": 40,
+        "dropdown": 30,
+        "sticky_header": 20,
+        "base": 0
+      }
+    },
+    "visual_enhancers": {
+      "borders": "1px solid rgba(255,255,255,0.08)",
+      "shadows": {
+        "soft": "0 4px 20px -2px rgba(0, 0, 0, 0.2)",
+        "glow": "0 0 15px rgba(255, 255, 255, 0.1)"
+      },
+      "glassmorphism": "backdrop-filter: blur(12px) saturate(150%)",
+      "textures": "Subtle noise overlay (opacity 0.03) on the main background to reduce digital flatness.",
+      "animations": {
+        "hover_lift": "transform hover:-translate-y-1 transition-transform duration-200 ease-out",
+        "fade_in": "animate-in fade-in duration-500",
+        "slide_up": "animate-in slide-in-from-bottom-4 duration-500"
+      }
+    },
+    "components": {
+      "buttons": {
+        "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-6 rounded-md font-medium transition-all shadow-[0_0_10px_rgba(255,255,255,0.1)]",
+        "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-6 rounded-md font-medium",
+        "ghost": "hover:bg-accent hover:text-accent-foreground h-10 px-4 rounded-md font-medium",
+        "outline": "border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-6 rounded-md"
+      },
+      "cards": {
+        "style": "flat",
+        "border_radius": "rounded-xl",
+        "padding": "p-6",
+        "hover_effect": "border-primary/20"
+      },
+      "inputs": {
+        "style": "bg-transparent border-input focus:border-primary focus:ring-1 focus:ring-primary/20 rounded-md h-10"
+      },
+      "timeline": {
+        "style": "Linear-style horizontal gantt",
+        "bar_height": "h-8",
+        "milestone_marker": "diamond-shape w-4 h-4 bg-accent rotate-45"
+      }
+    }
+  },
+  "assets": {
+    "images": {
+      "avatars": [
+        {
+          "url": "https://images.unsplash.com/photo-1615843423179-bea071facf96?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjB1c2VyJTIwYXZhdGFyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcwNTIzMDgyfDA&ixlib=rb-4.1.0&q=85",
+          "category": "user_profile",
+          "alt": "Professional user avatar"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1648293821367-b39c09679658?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjB1c2VyJTIwYXZhdGFyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcwNTIzMDgyfDA&ixlib=rb-4.1.0&q=85",
+          "category": "team_member",
+          "alt": "Team member portrait"
+        }
+      ],
+      "backgrounds": [
+        {
+          "url": "https://images.unsplash.com/photo-1637946175559-22c4fe13fc54?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMG1pbmltYWwlMjBnZW9tZXRyaWMlMjBhcmNoaXRlY3R1cmUlMjBwYXR0ZXJufGVufDB8fHx8MTc3MDUyMzA4M3ww&ixlib=rb-4.1.0&q=85",
+          "category": "login_bg",
+          "alt": "Abstract geometric pattern"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1656991955761-8b1a8eb24049?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHwzZCUyMGFic3RyYWN0JTIwc2hhcGUlMjBtaW5pbWFsJTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MDUyMzA4N3ww&ixlib=rb-4.1.0&q=85",
+          "category": "empty_state",
+          "alt": "Minimal 3D shape"
+        }
+      ]
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-width: 1.5px"
+    }
+  },
+  "implementation_guide": {
+    "instructions_to_main_agent": [
+      "1. THEME SETUP: Initialize the CSS variables in `index.css` with the 'Obsidian & Clay' palette. Ensure dark mode is the default.",
+      "2. CUSTOMIZATION ENGINE: Create a `ThemeContext` or `ThemeStore` that allows updating `--primary`, `--radius`, and `--font-heading` variables at runtime. This fulfills the 'Completely customizable' requirement.",
+      "3. LAYOUT: Use the 'Bento Grid' approach for the Dashboard. Avoid equal-sized cards. Use col-span-2 or row-span-2 to create visual interest.",
+      "4. TIMELINE: Implement the Timeline view using a horizontal scroll container. Do NOT use a standard calendar library if it looks like a wall calendar. It should look like a Gantt chart (Linear style).",
+      "5. TYPOGRAPHY: Import 'Manrope' and 'DM Sans' in `index.css`. Apply 'Manrope' to all headings (h1-h6) and 'DM Sans' to body.",
+      "6. COMPONENTS: Customize Shadcn components. Remove the default 'slate' look. Increase padding inside cards (`p-6` minimum). Use `backdrop-blur` for dropdowns and modals.",
+      "7. ANIMATION: Add `framer-motion` for page transitions and list entrance animations. Use `AnimatePresence` for tab switching.",
+      "8. DATA-TESTID: Add `data-testid` to all interactive elements (buttons, inputs, tabs) as 'kebab-case-role' (e.g., 'login-submit-btn', 'project-card-1')."
+    ],
+    "universal_guidelines": [
+      "Avoid 'AI Slop': Do not use generic centered layouts or default Tailwind colors.",
+      "Dark colors must be solid or subtle noise, NOT gradients.",
+      "Use glassmorphism (backdrop-filter) for overlays.",
+      "No 'transition: all'. Animate specific properties.",
+      "No 'text-align: center' on the main app container.",
+      "Use 'sonner' for toasts.",
+      "Export components as named exports.",
+      "Export pages as default exports."
+    ]
+  }
+}
