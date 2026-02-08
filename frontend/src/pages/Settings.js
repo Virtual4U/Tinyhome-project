@@ -28,12 +28,12 @@ const Settings = () => {
   };
 
   const colorPresets = [
-    { name: 'Zinc', value: '#E4E4E7' },
+    { name: 'Violet', value: '#DDD6FE' },
     { name: 'Mint', value: '#A1E3CB' },
     { name: 'Sky', value: '#BAE6FD' },
     { name: 'Amber', value: '#FDE68A' },
     { name: 'Rose', value: '#FDA4AF' },
-    { name: 'Violet', value: '#DDD6FE' },
+    { name: 'Zinc', value: '#E4E4E7' },
     { name: 'Emerald', value: '#A7F3D0' },
     { name: 'Orange', value: '#FED7AA' }
   ];
