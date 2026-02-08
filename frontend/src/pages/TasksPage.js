@@ -128,8 +128,8 @@ const TasksPage = ({ projectId }) => {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-2xl font-bold">Tasks</h2>
-          <p className="text-sm text-muted-foreground">Manage your to-dos</p>
+          <h2 className="text-3xl font-bold">Tasks & Action Steps</h2>
+          <p className="text-sm text-muted-foreground">Manage your to-do list</p>
         </div>
         <Button data-testid="add-task-btn" onClick={() => {
           setEditingTask(null);
