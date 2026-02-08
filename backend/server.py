@@ -83,7 +83,7 @@ class ThemePreferences(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     user_id: str
-    primary_color: str = "#E4E4E7"
+    primary_color: str = "#DDD6FE"
     border_radius: int = 12
     font_heading: str = "Manrope"
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
