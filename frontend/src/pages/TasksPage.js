@@ -14,7 +14,7 @@ import { Badge } from './ui/badge';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-const TasksTab = ({ projectId }) => {
+const TasksPage = ({ projectId }) => {
   const [tasks, setTasks] = useState([]);
   const [showDialog, setShowDialog] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
