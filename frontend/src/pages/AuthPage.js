@@ -73,9 +73,10 @@ const AuthPage = () => {
               <TabsTrigger value="register" data-testid="register-tab">Register</TabsTrigger>
             </TabsList>
 
-            <AnimatePresence mode="wait">
-              <TabsContent value="login" key="login">
+            <TabsContent value="login">
+              <AnimatePresence mode="wait">
                 <motion.form
+                  key="login-form"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 20 }}
