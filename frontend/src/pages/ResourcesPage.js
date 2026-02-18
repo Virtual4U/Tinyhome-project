@@ -99,6 +99,24 @@ const ResourcesPage = ({ projectId }) => {
     toast.success('Budget saved!');
   };
 
+  const handleSaveHandwriting = (dataURL) => {
+    const newNote = {
+      id: Date.now(),
+      data: dataURL,
+      createdAt: new Date().toISOString()
+    };
+    const updatedNotes = [...handwrittenNotes, newNote];
+    setHandwrittenNotes(updatedNotes);
+    saveResources({ handwrittenNotes: updatedNotes });
+  };
+
+  const handleDeleteHandwriting = (id) => {
+    const updatedNotes = handwrittenNotes.filter(n => n.id !== id);
+    setHandwrittenNotes(updatedNotes);
+    saveResources({ handwrittenNotes: updatedNotes });
+    toast.success('Handwritten note deleted');
+  };
+
   const budgetRemaining = budget.allocated && budget.spent 
     ? parseFloat(budget.allocated) - parseFloat(budget.spent)
     : 0;
