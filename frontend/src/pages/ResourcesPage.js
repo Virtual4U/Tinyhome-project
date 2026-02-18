@@ -129,10 +129,14 @@ const ResourcesPage = ({ projectId }) => {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-4 mb-6">
+        <TabsList className="grid w-full grid-cols-5 mb-6">
           <TabsTrigger value="notes" data-testid="notes-tab" className="flex items-center gap-2">
             <FileText className="w-4 h-4" />
             <span>Notes</span>
+          </TabsTrigger>
+          <TabsTrigger value="handwriting" data-testid="handwriting-tab" className="flex items-center gap-2">
+            <Pen className="w-4 h-4" />
+            <span>Handwriting</span>
           </TabsTrigger>
           <TabsTrigger value="links" data-testid="links-tab" className="flex items-center gap-2">
             <LinkIcon className="w-4 h-4" />
