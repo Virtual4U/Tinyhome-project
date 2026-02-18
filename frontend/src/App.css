@@ -35,10 +35,16 @@
 
 /* Override heading colors to use violet theme */
 h1, h2, h3, h4, h5, h6 {
-    color: hsl(var(--primary)) !important;
+    color: #DDD6FE !important;
 }
 
 /* Ensure labels use violet */
 label {
-    color: hsl(var(--primary)) !important;
+    color: #DDD6FE !important;
+}
+
+/* Force button violet background */
+button[class*="bg-primary"] {
+    background-color: #DDD6FE !important;
+    color: #18181B !important;
 }
