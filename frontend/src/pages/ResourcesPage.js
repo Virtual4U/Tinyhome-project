@@ -21,6 +21,7 @@ const ResourcesPage = ({ projectId }) => {
   const [links, setLinks] = useState([]);
   const [contacts, setContacts] = useState([]);
   const [budget, setBudget] = useState({ allocated: '', spent: '', notes: '' });
+  const [handwrittenNotes, setHandwrittenNotes] = useState([]);
   const [showLinkDialog, setShowLinkDialog] = useState(false);
   const [showContactDialog, setShowContactDialog] = useState(false);
   const [editingNotes, setEditingNotes] = useState(false);
