@@ -200,6 +200,64 @@ const ResourcesPage = ({ projectId }) => {
           </motion.div>
         </TabsContent>
 
+        <TabsContent value="handwriting">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-6"
+          >
+            <div className="bg-card border border-border/50 rounded-xl p-6">
+              <h3 className="text-lg font-bold mb-4">Create Handwritten Note</h3>
+              <p className="text-sm text-muted-foreground mb-4">
+                Use your Apple Pencil, stylus, or finger to write, draw, or sketch notes
+              </p>
+              <HandwritingCanvas 
+                onSave={handleSaveHandwriting}
+                canvasId="new"
+              />
+            </div>
+
+            {handwrittenNotes.length > 0 && (
+              <div>
+                <h3 className="text-lg font-bold mb-4">Saved Handwritten Notes</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4" data-testid="handwritten-notes-list">
+                  {handwrittenNotes.map((note, index) => (
+                    <motion.div
+                      key={note.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                      className="bg-card border border-border/50 rounded-xl p-4"
+                    >
+                      <div className="flex items-start justify-between mb-3">
+                        <div>
+                          <p className="text-xs text-muted-foreground">
+                            {new Date(note.createdAt).toLocaleString()}
+                          </p>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          data-testid={`delete-handwritten-${note.id}`}
+                          onClick={() => handleDeleteHandwriting(note.id)}
+                        >
+                          <Trash2 className="w-4 h-4 text-destructive" />
+                        </Button>
+                      </div>
+                      <img
+                        src={note.data}
+                        alt="Handwritten note"
+                        className="w-full rounded-lg border border-border/50"
+                        data-testid={`handwritten-image-${note.id}`}
+                      />
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </motion.div>
+        </TabsContent>
+
         <TabsContent value="links">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
