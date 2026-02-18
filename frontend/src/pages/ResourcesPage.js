@@ -43,6 +43,7 @@ const ResourcesPage = ({ projectId }) => {
       setLinks(data.links || []);
       setContacts(data.contacts || []);
       setBudget(data.budget || { allocated: '', spent: '', notes: '' });
+      setHandwrittenNotes(data.handwrittenNotes || []);
     }
   };
 
