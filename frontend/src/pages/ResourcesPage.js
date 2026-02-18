@@ -8,7 +8,8 @@ import { Label } from '../components/ui/label';
 import { Textarea } from '../components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../components/ui/tabs';
-import { Plus, Trash2, FileText, Link as LinkIcon, Users, DollarSign, Edit, Save, X } from 'lucide-react';
+import { Plus, Trash2, FileText, Link as LinkIcon, Users, DollarSign, Edit, Save, X, Pen } from 'lucide-react';
+import HandwritingCanvas from '../components/HandwritingCanvas';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
