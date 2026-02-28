@@ -211,67 +211,287 @@ const DesignStudio = ({ projectId }) => {
     
     pathData.forEach((segment, index) => {
       if (segment[0] === 'M' || segment[0] === 'L') {
-        nodes.push({ x: segment[1], y: segment[2], index, type: segment[0] });
+        nodes.push({ x: segment[1], y: segment[2], index, type: segment[0], segmentIndex: index });
       } else if (segment[0] === 'Q') {
-        nodes.push({ x: segment[1], y: segment[2], index, type: 'control' });
-        nodes.push({ x: segment[3], y: segment[4], index, type: 'Q' });
+        nodes.push({ x: segment[1], y: segment[2], index, type: 'control', segmentIndex: index });
+        nodes.push({ x: segment[3], y: segment[4], index, type: 'Q', segmentIndex: index });
+      } else if (segment[0] === 'C') {
+        nodes.push({ x: segment[1], y: segment[2], index, type: 'control1', segmentIndex: index });
+        nodes.push({ x: segment[3], y: segment[4], index, type: 'control2', segmentIndex: index });
+        nodes.push({ x: segment[5], y: segment[6], index, type: 'C', segmentIndex: index });
       }
     });
 
     setPathNodes(nodes);
+    createNodeHandles(nodes, activeObject);
     
-    // Create visible node handles
+    toast.success('Node editing enabled! Click nodes to select, drag to move.');
+  };
+
+  const createNodeHandles = (nodes, pathObject) => {
+    if (!canvas) return;
+    
     const circles = nodes.map((node, i) => {
+      // Skip control handles if visibility is off
+      if (!showControlHandles && (node.type === 'control' || node.type === 'control1' || node.type === 'control2')) {
+        return null;
+      }
+
+      const isControl = node.type.includes('control');
       const circle = new FabricCircle({
-        left: node.x + activeObject.left - 5,
-        top: node.y + activeObject.top - 5,
-        radius: 5,
-        fill: node.type === 'control' ? '#FDE68A' : '#DDD6FE',
-        stroke: '#18181B',
-        strokeWidth: 2,
+        left: node.x + pathObject.left - 5,
+        top: node.y + pathObject.top - 5,
+        radius: isControl ? 4 : 6,
+        fill: isControl ? '#FDE68A' : '#DDD6FE',
+        stroke: selectedNodes.includes(i) ? '#A1E3CB' : '#18181B',
+        strokeWidth: selectedNodes.includes(i) ? 3 : 2,
         selectable: true,
         hasControls: false,
         hasBorders: false,
         nodeIndex: i,
-        isNodeHandle: true
+        isNodeHandle: true,
+        originX: 'center',
+        originY: 'center'
       });
 
+      // Multi-select with click
+      circle.on('mousedown', (e) => {
+        if (e.e.shiftKey) {
+          setSelectedNodes(prev => {
+            if (prev.includes(i)) {
+              return prev.filter(idx => idx !== i);
+            } else {
+              return [...prev, i];
+            }
+          });
+          circle.set('stroke', '#A1E3CB');
+          circle.set('strokeWidth', 3);
+        } else {
+          setSelectedNodes([i]);
+        }
+        canvas.renderAll();
+      });
+
+      // Double-click for numeric input
+      circle.on('mousedblclick', () => {
+        setNodeInputPosition({ x: node.x, y: node.y, nodeIndex: i });
+        setShowNodeInput(true);
+      });
+
+      let startPos = null;
+
       circle.on('moving', () => {
-        updatePathFromNode(i, circle);
+        if (!startPos) {
+          startPos = { x: circle.left, y: circle.top };
+        }
+        updatePathFromNode(i, circle, pathObject);
+      });
+
+      circle.on('mouseup', () => {
+        startPos = null;
       });
 
       return circle;
-    });
+    }).filter(Boolean);
 
     circles.forEach(c => canvas.add(c));
     setNodeCircles(circles);
     canvas.renderAll();
-    
-    toast.success('Node editing enabled! Drag nodes to reshape path.');
   };
 
-  const updatePathFromNode = (nodeIndex, circle) => {
-    if (!selectedPath || !canvas) return;
+  const updatePathFromNode = (nodeIndex, circle, pathObject) => {
+    if (!canvas || !pathObject) return;
 
     const node = pathNodes[nodeIndex];
-    const newX = circle.left + 5 - selectedPath.left;
-    const newY = circle.top + 5 - selectedPath.top;
+    let newX = circle.left + 5 - pathObject.left;
+    let newY = circle.top + 5 - pathObject.top;
 
-    const newPath = [...selectedPath.path];
+    // Apply snap to grid
+    if (snapToGrid) {
+      const gridSize = 50;
+      newX = Math.round(newX / gridSize) * gridSize;
+      newY = Math.round(newY / gridSize) * gridSize;
+      circle.set({ left: newX + pathObject.left - 5, top: newY + pathObject.top - 5 });
+    }
+
+    // Apply constraints
+    if (constraintMode === 'horizontal') {
+      newY = node.y; // Lock Y
+      circle.set({ top: node.y + pathObject.top - 5 });
+    } else if (constraintMode === 'vertical') {
+      newX = node.x; // Lock X
+      circle.set({ left: node.x + pathObject.left - 5 });
+    }
+
+    const newPath = [...pathObject.path];
     
     if (node.type === 'M' || node.type === 'L') {
-      newPath[node.index][1] = newX;
-      newPath[node.index][2] = newY;
+      newPath[node.segmentIndex][1] = newX;
+      newPath[node.segmentIndex][2] = newY;
     } else if (node.type === 'Q') {
-      newPath[node.index][3] = newX;
-      newPath[node.index][4] = newY;
+      newPath[node.segmentIndex][3] = newX;
+      newPath[node.segmentIndex][4] = newY;
     } else if (node.type === 'control') {
-      newPath[node.index][1] = newX;
-      newPath[node.index][2] = newY;
+      newPath[node.segmentIndex][1] = newX;
+      newPath[node.segmentIndex][2] = newY;
+    } else if (node.type === 'C') {
+      newPath[node.segmentIndex][5] = newX;
+      newPath[node.segmentIndex][6] = newY;
+    } else if (node.type === 'control1') {
+      newPath[node.segmentIndex][1] = newX;
+      newPath[node.segmentIndex][2] = newY;
+    } else if (node.type === 'control2') {
+      newPath[node.segmentIndex][3] = newX;
+      newPath[node.segmentIndex][4] = newY;
     }
+
+    // Update node position in state
+    const updatedNodes = [...pathNodes];
+    updatedNodes[nodeIndex] = { ...node, x: newX, y: newY };
+    setPathNodes(updatedNodes);
+
+    pathObject.set({ path: newPath });
+    canvas.renderAll();
+  };
+
+  const deleteSelectedNodes = () => {
+    if (selectedNodes.length === 0) {
+      toast.error('No nodes selected');
+      return;
+    }
+
+    if (!selectedPath || !canvas) return;
+
+    // Remove selected node circles
+    selectedNodes.sort((a, b) => b - a).forEach(nodeIndex => {
+      if (nodeCircles[nodeIndex]) {
+        canvas.remove(nodeCircles[nodeIndex]);
+      }
+    });
+
+    // Update path data
+    const newPath = [...selectedPath.path];
+    const segmentsToRemove = new Set();
+    
+    selectedNodes.forEach(nodeIndex => {
+      const node = pathNodes[nodeIndex];
+      if (node && !node.type.includes('control')) {
+        segmentsToRemove.add(node.segmentIndex);
+      }
+    });
+
+    const filteredPath = newPath.filter((_, index) => !segmentsToRemove.has(index));
+    
+    if (filteredPath.length < 2) {
+      toast.error('Cannot delete - path needs at least 2 points');
+      return;
+    }
+
+    selectedPath.set({ path: filteredPath });
+    
+    // Rebuild node handles
+    exitNodeEditing();
+    setSelectedPath(selectedPath);
+    canvas.setActiveObject(selectedPath);
+    setTimeout(() => enableNodeEditing(), 100);
+    
+    toast.success(`Deleted ${selectedNodes.length} node(s)`);
+    setSelectedNodes([]);
+  };
+
+  const convertToQuadratic = () => {
+    if (!selectedPath || !canvas) return;
+    
+    const newPath = selectedPath.path.map(segment => {
+      if (segment[0] === 'C') {
+        // Convert cubic to quadratic (approximate)
+        const cp1x = segment[1];
+        const cp1y = segment[2];
+        const cp2x = segment[3];
+        const cp2y = segment[4];
+        const endx = segment[5];
+        const endy = segment[6];
+        
+        // Average control points
+        const cpx = (cp1x + cp2x) / 2;
+        const cpy = (cp1y + cp2y) / 2;
+        
+        return ['Q', cpx, cpy, endx, endy];
+      }
+      return segment;
+    });
 
     selectedPath.set({ path: newPath });
     canvas.renderAll();
+    toast.success('Converted to quadratic curves');
+    
+    // Refresh nodes
+    exitNodeEditing();
+    setTimeout(() => enableNodeEditing(), 100);
+  };
+
+  const convertToCubic = () => {
+    if (!selectedPath || !canvas) return;
+    
+    const newPath = selectedPath.path.map((segment, index) => {
+      if (segment[0] === 'Q') {
+        const cpx = segment[1];
+        const cpy = segment[2];
+        const endx = segment[3];
+        const endy = segment[4];
+        
+        // Get previous point
+        let startx = 0, starty = 0;
+        for (let i = index - 1; i >= 0; i--) {
+          const prevSeg = selectedPath.path[i];
+          if (prevSeg[0] === 'M') {
+            startx = prevSeg[1];
+            starty = prevSeg[2];
+            break;
+          } else if (prevSeg[0] === 'L' || prevSeg[0] === 'Q' || prevSeg[0] === 'C') {
+            startx = prevSeg[prevSeg.length - 2];
+            starty = prevSeg[prevSeg.length - 1];
+            break;
+          }
+        }
+        
+        // Convert quadratic to cubic
+        const cp1x = startx + (2/3) * (cpx - startx);
+        const cp1y = starty + (2/3) * (cpy - starty);
+        const cp2x = endx + (2/3) * (cpx - endx);
+        const cp2y = endy + (2/3) * (cpy - endy);
+        
+        return ['C', cp1x, cp1y, cp2x, cp2y, endx, endy];
+      }
+      return segment;
+    });
+
+    selectedPath.set({ path: newPath });
+    canvas.renderAll();
+    toast.success('Converted to cubic curves');
+    
+    // Refresh nodes
+    exitNodeEditing();
+    setTimeout(() => enableNodeEditing(), 100);
+  };
+
+  const applyNumericPosition = () => {
+    if (nodeInputPosition.nodeIndex === null) return;
+    
+    const nodeIndex = nodeInputPosition.nodeIndex;
+    const circle = nodeCircles[nodeIndex];
+    
+    if (circle && selectedPath) {
+      circle.set({
+        left: nodeInputPosition.x + selectedPath.left - 5,
+        top: nodeInputPosition.y + selectedPath.top - 5
+      });
+      
+      updatePathFromNode(nodeIndex, circle, selectedPath);
+      toast.success('Node position updated');
+    }
+    
+    setShowNodeInput(false);
   };
 
   const exitNodeEditing = () => {
