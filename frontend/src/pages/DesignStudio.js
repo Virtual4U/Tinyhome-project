@@ -35,6 +35,18 @@ const DesignStudio = ({ projectId }) => {
   const [designName, setDesignName] = useState('');
   const [gridVisible, setGridVisible] = useState(true);
   const [zoom, setZoom] = useState(1);
+  
+  // Drawing state
+  const [isDrawing, setIsDrawing] = useState(false);
+  const [drawingPoints, setDrawingPoints] = useState([]);
+  const [smoothing, setSmoothing] = useState(0.7);
+  const [simplifyTolerance, setSimplifyTolerance] = useState(5);
+  
+  // Node editing state
+  const [editMode, setEditMode] = useState(false);
+  const [selectedPath, setSelectedPath] = useState(null);
+  const [pathNodes, setPathNodes] = useState([]);
+  const [nodeCircles, setNodeCircles] = useState([]);
 
   useEffect(() => {
     if (canvasRef.current && !fabricCanvasRef.current) {
