@@ -1,17 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Canvas, Rect, Circle as FabricCircle, IText, Line, Image as FabricImage } from 'fabric';
+import { Canvas, Rect, Circle as FabricCircle, IText, Line, Image as FabricImage, Path, Point } from 'fabric';
 import { HexColorPicker } from 'react-colorful';
+import simplify from 'simplify-js';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { toast } from 'sonner';
 import { 
-  Square, Circle, Type, Image as ImageIcon, Layers, Trash2, Download, 
+  Square, Circle, Type, Image as ImageIcon, Trash2, Download, 
   Save, FolderOpen, Palette, Move, ZoomIn, ZoomOut, Undo, Redo,
-  Grid, PenTool, Home, Ruler, Upload
+  Grid, PenTool, Home, Ruler, Upload, Edit3, Maximize2, Hand
 } from 'lucide-react';
 import { Slider } from '../components/ui/slider';
 
