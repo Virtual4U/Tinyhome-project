@@ -83,7 +83,7 @@ const DetailsPage = ({ project, onUpdate }) => {
         {isEditing ? (
           <div className="bg-card border border-border/50 rounded-xl p-8 space-y-6">
             <div className="space-y-2">
-              <Label>Project Name *</Label>
+              <Label>Build Name *</Label>
               <Input
                 data-testid="edit-name-input"
                 value={formData.name}
@@ -92,7 +92,7 @@ const DetailsPage = ({ project, onUpdate }) => {
             </div>
 
             <div className="space-y-2">
-              <Label>Description</Label>
+              <Label>Build Description</Label>
               <Textarea
                 data-testid="edit-description-input"
                 value={formData.description}
@@ -103,7 +103,7 @@ const DetailsPage = ({ project, onUpdate }) => {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Start Date</Label>
+                <Label>Construction Start</Label>
                 <Input
                   data-testid="edit-start-date-input"
                   type="date"
@@ -113,7 +113,7 @@ const DetailsPage = ({ project, onUpdate }) => {
               </div>
 
               <div className="space-y-2">
-                <Label>End Date</Label>
+                <Label>Target Completion</Label>
                 <Input
                   data-testid="edit-end-date-input"
                   type="date"
@@ -124,13 +124,13 @@ const DetailsPage = ({ project, onUpdate }) => {
             </div>
 
             <div className="space-y-2">
-              <Label>Status</Label>
+              <Label>Build Status</Label>
               <Select value={formData.status} onValueChange={(val) => setFormData({ ...formData, status: val })}>
                 <SelectTrigger data-testid="edit-status-select">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="active">Active</SelectItem>
+                  <SelectItem value="active">In Progress</SelectItem>
                   <SelectItem value="on-hold">On Hold</SelectItem>
                   <SelectItem value="completed">Completed</SelectItem>
                 </SelectContent>
