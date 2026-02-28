@@ -152,7 +152,7 @@ const OverviewPage = ({ projectId }) => {
               <div className="p-2 bg-primary/10 rounded-lg">
                 <Target className="w-5 h-5 text-primary" />
               </div>
-              <span className="text-xs tracking-widest uppercase text-muted-foreground font-medium">Agenda Items</span>
+              <span className="text-xs tracking-widest uppercase text-muted-foreground font-medium">Scheduled Items</span>
             </div>
             <p className="text-4xl font-bold mb-2" data-testid="total-agendas">{stats.agendas.total}</p>
             <p className="text-sm text-muted-foreground">{stats.agendas.thisWeek} this week</p>
