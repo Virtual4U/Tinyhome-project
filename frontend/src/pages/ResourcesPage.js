@@ -274,8 +274,8 @@ const ResourcesPage = ({ projectId }) => {
             {links.length === 0 ? (
               <div className="bg-card border border-border/50 rounded-xl p-12 text-center">
                 <LinkIcon className="w-16 h-16 mx-auto mb-4 text-muted-foreground opacity-50" />
-                <h3 className="text-xl font-semibold mb-2">No links yet</h3>
-                <p className="text-muted-foreground mb-6">Add useful resources and references</p>
+                <h3 className="text-xl font-semibold mb-2">No resources yet</h3>
+                <p className="text-muted-foreground mb-6">Add supplier links, building codes, material catalogs</p>
                 <Button onClick={() => setShowLinkDialog(true)}>
                   <Plus className="w-4 h-4 mr-2" />
                   Add First Link
