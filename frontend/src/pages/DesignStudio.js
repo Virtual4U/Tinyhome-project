@@ -101,25 +101,20 @@ const DesignStudio = ({ projectId }) => {
 
       const handleMouseDown = (options) => {
         isLocalDrawing = true;
-        const pointer = canvas.getPointer(options.e);
-        localPoints = [{ x: pointer.x, y: pointer.y }];
+        const evt = options.e;
+        const rect = canvas.getElement().getBoundingClientRect();
+        const x = evt.clientX - rect.left;
+        const y = evt.clientY - rect.top;
+        localPoints = [{ x, y }];
       };
 
       const handleMouseMove = (options) => {
         if (!isLocalDrawing) return;
-        const pointer = canvas.getPointer(options.e);
-        localPoints.push({ x: pointer.x, y: pointer.y });
-        
-        // Draw temporary preview
-        if (localPoints.length > 1) {
-          const lastSegment = localPoints.slice(-10); // Only show last 10 points for performance
-          const tempPath = createSmoothPath(lastSegment, strokeColor, strokeWidth);
-          if (tempPath) {
-            canvas.add(tempPath);
-            canvas.renderAll();
-            canvas.remove(tempPath);
-          }
-        }
+        const evt = options.e;
+        const rect = canvas.getElement().getBoundingClientRect();
+        const x = evt.clientX - rect.left;
+        const y = evt.clientY - rect.top;
+        localPoints.push({ x, y });
       };
 
       const handleMouseUp = () => {
