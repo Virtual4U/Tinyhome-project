@@ -1324,6 +1324,56 @@ const DesignStudio = ({ projectId }) => {
           )}
         </DialogContent>
       </Dialog>
+
+      {/* Numeric Node Position Input */}
+      <Dialog open={showNodeInput} onOpenChange={setShowNodeInput}>
+        <DialogContent data-testid="node-input-dialog">
+          <DialogHeader>
+            <DialogTitle>Precise Node Position</DialogTitle>
+            <DialogDescription>Enter exact coordinates for node placement</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label>X Position</Label>
+                <Input
+                  type="number"
+                  data-testid="node-x-input"
+                  value={nodeInputPosition.x}
+                  onChange={(e) => setNodeInputPosition({ ...nodeInputPosition, x: parseFloat(e.target.value) })}
+                  step="1"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Y Position</Label>
+                <Input
+                  type="number"
+                  data-testid="node-y-input"
+                  value={nodeInputPosition.y}
+                  onChange={(e) => setNodeInputPosition({ ...nodeInputPosition, y: parseFloat(e.target.value) })}
+                  step="1"
+                />
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <Button
+                variant="outline"
+                onClick={() => setShowNodeInput(false)}
+                className="flex-1"
+              >
+                Cancel
+              </Button>
+              <Button
+                data-testid="apply-node-position"
+                onClick={applyNumericPosition}
+                className="flex-1"
+              >
+                Apply Position
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
