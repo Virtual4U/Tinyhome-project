@@ -299,7 +299,7 @@ const DesignStudio = ({ projectId }) => {
     // Floor plan template
     if (templateType === 'floorplan') {
       // Outer walls
-      const walls = new fabric.Rect({
+      const walls = new Rect({
         left: 50,
         top: 50,
         width: 800,
@@ -311,14 +311,14 @@ const DesignStudio = ({ projectId }) => {
       canvas.add(walls);
       
       // Interior wall
-      const wall1 = new fabric.Line([50, 250, 850, 250], {
+      const wall1 = new Line([50, 250, 850, 250], {
         stroke: '#18181B',
         strokeWidth: 3
       });
       canvas.add(wall1);
       
       // Door
-      const door = new fabric.Rect({
+      const door = new Rect({
         left: 400,
         top: 240,
         width: 60,
@@ -330,8 +330,8 @@ const DesignStudio = ({ projectId }) => {
       canvas.add(door);
       
       // Labels
-      const label1 = new fabric.IText('Living Area', { left: 150, top: 120, fontSize: 20, fill: '#18181B' });
-      const label2 = new fabric.IText('Bedroom', { left: 150, top: 300, fontSize: 20, fill: '#18181B' });
+      const label1 = new IText('Living Area', { left: 150, top: 120, fontSize: 20, fill: '#18181B' });
+      const label2 = new IText('Bedroom', { left: 150, top: 300, fontSize: 20, fill: '#18181B' });
       canvas.add(label1, label2);
     }
     
