@@ -36,7 +36,7 @@ const DesignStudio = ({ projectId }) => {
 
   useEffect(() => {
     if (canvasRef.current && !fabricCanvasRef.current) {
-      const fabricCanvas = new fabric.Canvas(canvasRef.current, {
+      const fabricCanvas = new Canvas(canvasRef.current, {
         width: 1000,
         height: 700,
         backgroundColor: '#FFFFFF',
