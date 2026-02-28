@@ -86,8 +86,8 @@ const OverviewPage = ({ projectId }) => {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="text-3xl font-bold">Project Overview</h2>
-        <p className="text-sm text-muted-foreground">Track progress and key metrics</p>
+        <h2 className="text-3xl font-bold">Build Overview</h2>
+        <p className="text-sm text-muted-foreground">Track construction progress and key metrics</p>
       </div>
 
       <div className="grid gap-6">
