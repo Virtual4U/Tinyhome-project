@@ -124,8 +124,8 @@ const ResourcesPage = ({ projectId }) => {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="text-3xl font-bold">Project Resources</h2>
-        <p className="text-sm text-muted-foreground">Notes, links, contacts, and budget tracking</p>
+        <h2 className="text-3xl font-bold">Build Resources</h2>
+        <p className="text-sm text-muted-foreground">Materials, suppliers, contractors, and construction notes</p>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
