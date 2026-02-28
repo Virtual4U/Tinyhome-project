@@ -502,6 +502,7 @@ const DesignStudio = ({ projectId }) => {
     setEditMode(false);
     setSelectedPath(null);
     setPathNodes([]);
+    setSelectedNodes([]);
     canvas.renderAll();
     toast.success('Node editing disabled');
   };
