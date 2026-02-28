@@ -504,7 +504,7 @@ const ResourcesPage = ({ projectId }) => {
         <DialogContent data-testid="contact-dialog">
           <DialogHeader>
             <DialogTitle>Add Contact</DialogTitle>
-            <DialogDescription>Add a team member or stakeholder</DialogDescription>
+            <DialogDescription>Add a contractor, supplier, inspector, or consultant</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
@@ -522,7 +522,7 @@ const ResourcesPage = ({ projectId }) => {
                 data-testid="contact-role-input"
                 value={contactForm.role}
                 onChange={(e) => setContactForm({ ...contactForm, role: e.target.value })}
-                placeholder="Project Manager, Developer, etc."
+                placeholder="General Contractor, Electrician, Plumber, Supplier..."
               />
             </div>
             <div className="space-y-2">
