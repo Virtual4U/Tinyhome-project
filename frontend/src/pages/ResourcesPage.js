@@ -451,8 +451,8 @@ const ResourcesPage = ({ projectId }) => {
       <Dialog open={showLinkDialog} onOpenChange={setShowLinkDialog}>
         <DialogContent data-testid="link-dialog">
           <DialogHeader>
-            <DialogTitle>Add Link</DialogTitle>
-            <DialogDescription>Add a useful resource or reference</DialogDescription>
+            <DialogTitle>Add Resource Link</DialogTitle>
+            <DialogDescription>Add a supplier, building code, or material catalog</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
@@ -461,7 +461,7 @@ const ResourcesPage = ({ projectId }) => {
                 data-testid="link-title-input"
                 value={linkForm.title}
                 onChange={(e) => setLinkForm({ ...linkForm, title: e.target.value })}
-                placeholder="Documentation, Reference, etc."
+                placeholder="e.g., Lumber Supplier, Building Codes, Material Catalog"
               />
             </div>
             <div className="space-y-2">
