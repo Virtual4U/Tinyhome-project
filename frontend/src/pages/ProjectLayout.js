@@ -6,12 +6,13 @@ import { toast } from 'sonner';
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from '../components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '../components/ui/tabs';
-import { Info, BarChart3, Calendar, CheckSquare, FolderOpen, Settings as SettingsIcon, LogOut } from 'lucide-react';
+import { Info, BarChart3, Calendar, CheckSquare, FolderOpen, Settings as SettingsIcon, LogOut, Palette } from 'lucide-react';
 import DetailsPage from './DetailsPage';
 import OverviewPage from './OverviewPage';
 import TimelinePage from './TimelinePage';
 import TasksPage from './TasksPage';
 import ResourcesPage from './ResourcesPage';
+import DesignStudio from './DesignStudio';
 import Settings from './Settings';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
