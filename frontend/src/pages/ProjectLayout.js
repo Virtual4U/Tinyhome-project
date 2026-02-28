@@ -156,6 +156,7 @@ const ProjectLayout = () => {
             <Route path="/overview" element={<OverviewPage projectId={project?.id} />} />
             <Route path="/timeline" element={<TimelinePage projectId={project?.id} />} />
             <Route path="/tasks" element={<TasksPage projectId={project?.id} />} />
+            <Route path="/design" element={<DesignStudio projectId={project?.id} />} />
             <Route path="/resources" element={<ResourcesPage projectId={project?.id} />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>
