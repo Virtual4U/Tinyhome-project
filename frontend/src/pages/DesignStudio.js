@@ -568,11 +568,27 @@ const DesignStudio = ({ projectId }) => {
                 variant={selectedTool === 'select' ? 'default' : 'outline'}
                 size="sm"
                 data-testid="tool-select"
-                onClick={() => setSelectedTool('select')}
+                onClick={() => {
+                  setSelectedTool('select');
+                  exitNodeEditing();
+                }}
                 className="flex flex-col h-auto py-3"
               >
                 <Move className="w-5 h-5 mb-1" />
                 <span className="text-xs">Select</span>
+              </Button>
+              <Button
+                variant={selectedTool === 'draw' ? 'default' : 'outline'}
+                size="sm"
+                data-testid="tool-draw"
+                onClick={() => {
+                  setSelectedTool('draw');
+                  exitNodeEditing();
+                }}
+                className="flex flex-col h-auto py-3"
+              >
+                <PenTool className="w-5 h-5 mb-1" />
+                <span className="text-xs">Draw</span>
               </Button>
               <Button
                 variant="outline"
@@ -632,6 +648,94 @@ const DesignStudio = ({ projectId }) => {
               onChange={handleImageUpload}
               className="hidden"
             />
+          </div>
+
+          {/* Drawing Settings */}
+          {selectedTool === 'draw' && (
+            <div className="bg-card border border-border/50 rounded-xl p-4">
+              <h3 className="text-sm font-bold mb-3">Drawing Settings</h3>
+              <div className="space-y-3">
+                <div>
+                  <Label className="text-xs mb-2 block">Smoothing</Label>
+                  <Select 
+                    value={smoothing.toString()} 
+                    onValueChange={(val) => setSmoothing(parseFloat(val))}
+                  >
+                    <SelectTrigger data-testid="draw-smoothing-select" className="h-9">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="0">None</SelectItem>
+                      <SelectItem value="0.3">Light</SelectItem>
+                      <SelectItem value="0.7">Medium</SelectItem>
+                      <SelectItem value="0.9">Heavy</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label className="text-xs mb-2 block">Simplify: {simplifyTolerance}px</Label>
+                  <Slider
+                    data-testid="simplify-slider"
+                    value={[simplifyTolerance]}
+                    onValueChange={(val) => setSimplifyTolerance(val[0])}
+                    min={1}
+                    max={20}
+                    step={1}
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Higher = fewer nodes
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Node Editing */}
+          <div className="bg-card border border-border/50 rounded-xl p-4">
+            <h3 className="text-sm font-bold mb-3">Path Editing</h3>
+            <div className="space-y-2">
+              {!editMode ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start"
+                  data-testid="enable-node-edit"
+                  onClick={enableNodeEditing}
+                >
+                  <Edit3 className="w-4 h-4 mr-2" />
+                  Edit Nodes
+                </Button>
+              ) : (
+                <Button
+                  variant="default"
+                  size="sm"
+                  className="w-full justify-start"
+                  data-testid="exit-node-edit"
+                  onClick={exitNodeEditing}
+                >
+                  <Hand className="w-4 h-4 mr-2" />
+                  Exit Node Edit
+                </Button>
+              )}
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full justify-start"
+                data-testid="vectorize-path"
+                onClick={vectorizePath}
+              >
+                <Maximize2 className="w-4 h-4 mr-2" />
+                Optimize Path
+              </Button>
+            </div>
+            {editMode && (
+              <div className="mt-3 p-2 bg-primary/10 rounded text-xs">
+                <strong>Nodes: {pathNodes.length}</strong>
+                <p className="text-muted-foreground mt-1">
+                  Drag violet circles to reshape. Yellow circles are curve controls.
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="bg-card border border-border/50 rounded-xl p-4">
