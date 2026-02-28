@@ -188,9 +188,9 @@ const TimelinePage = ({ projectId }) => {
       </div>
 
       <div className="bg-card border border-border/50 rounded-xl p-6">
-        <h3 className="text-lg font-bold mb-4">Milestones List</h3>
+        <h3 className="text-lg font-bold mb-4">Build Phases List</h3>
         {milestones.length === 0 ? (
-          <p className="text-sm text-muted-foreground text-center py-8">No milestones yet</p>
+          <p className="text-sm text-muted-foreground text-center py-8">No construction phases yet</p>
         ) : (
           <div className="space-y-3" data-testid="milestones-list">
             {milestones.map((milestone, index) => (
