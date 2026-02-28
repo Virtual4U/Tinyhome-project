@@ -47,6 +47,12 @@ const DesignStudio = ({ projectId }) => {
   const [selectedPath, setSelectedPath] = useState(null);
   const [pathNodes, setPathNodes] = useState([]);
   const [nodeCircles, setNodeCircles] = useState([]);
+  const [selectedNodes, setSelectedNodes] = useState([]);
+  const [showControlHandles, setShowControlHandles] = useState(true);
+  const [snapToGrid, setSnapToGrid] = useState(false);
+  const [constraintMode, setConstraintMode] = useState('none'); // 'none', 'horizontal', 'vertical'
+  const [showNodeInput, setShowNodeInput] = useState(false);
+  const [nodeInputPosition, setNodeInputPosition] = useState({ x: 0, y: 0, nodeIndex: null });
 
   useEffect(() => {
     if (canvasRef.current && !fabricCanvasRef.current) {
