@@ -102,7 +102,7 @@ const OverviewPage = ({ projectId }) => {
               <div className="p-2 bg-primary/10 rounded-lg">
                 <CheckSquare className="w-5 h-5 text-primary" />
               </div>
-              <span className="text-xs tracking-widest uppercase text-muted-foreground font-medium">Total Tasks</span>
+              <span className="text-xs tracking-widest uppercase text-muted-foreground font-medium">Construction Tasks</span>
             </div>
             <p className="text-4xl font-bold mb-2" data-testid="total-tasks">{stats.tasks.total}</p>
             <p className="text-sm text-muted-foreground">
