@@ -137,7 +137,7 @@ const ProjectSetup = () => {
               className="w-full" 
               disabled={loading}
             >
-              {loading ? 'Creating Project...' : 'Create Project'}
+              {loading ? 'Starting Build...' : 'Start Your Build'}
             </Button>
           </form>
         </div>
