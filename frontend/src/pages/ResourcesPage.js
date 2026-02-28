@@ -392,11 +392,11 @@ const ResourcesPage = ({ projectId }) => {
             animate={{ opacity: 1, y: 0 }}
             className="bg-card border border-border/50 rounded-xl p-8"
           >
-            <h3 className="text-lg font-bold mb-6">Budget Tracking</h3>
+            <h3 className="text-lg font-bold mb-6">Construction Budget</h3>
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="budget-allocated">Allocated Budget</Label>
+                  <Label htmlFor="budget-allocated">Total Budget</Label>
                   <Input
                     id="budget-allocated"
                     data-testid="budget-allocated-input"
@@ -434,7 +434,7 @@ const ResourcesPage = ({ projectId }) => {
                   data-testid="budget-notes-textarea"
                   value={budget.notes}
                   onChange={(e) => setBudget({ ...budget, notes: e.target.value })}
-                  placeholder="Add notes about expenses, invoices, etc."
+                  placeholder="Track materials, labor costs, permit fees, unexpected expenses..."
                   rows={4}
                 />
               </div>
