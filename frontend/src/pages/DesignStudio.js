@@ -125,7 +125,7 @@ const DesignStudio = ({ projectId }) => {
 
   const addCircle = () => {
     if (!canvas) return;
-    const circle = new Circle({
+    const circle = new FabricCircle({
       left: 150,
       top: 150,
       radius: 50,
