@@ -109,7 +109,7 @@ const DesignStudio = ({ projectId }) => {
 
   const addRectangle = () => {
     if (!canvas) return;
-    const rect = new fabric.Rect({
+    const rect = new Rect({
       left: 100,
       top: 100,
       width: 150,
@@ -125,7 +125,7 @@ const DesignStudio = ({ projectId }) => {
 
   const addCircle = () => {
     if (!canvas) return;
-    const circle = new fabric.Circle({
+    const circle = new Circle({
       left: 150,
       top: 150,
       radius: 50,
@@ -140,7 +140,7 @@ const DesignStudio = ({ projectId }) => {
 
   const addText = () => {
     if (!canvas) return;
-    const text = new fabric.IText('Add Text', {
+    const text = new IText('Add Text', {
       left: 100,
       top: 100,
       fontSize: 24,
@@ -154,7 +154,7 @@ const DesignStudio = ({ projectId }) => {
 
   const addLine = () => {
     if (!canvas) return;
-    const line = new fabric.Line([50, 50, 200, 50], {
+    const line = new Line([50, 50, 200, 50], {
       stroke: strokeColor,
       strokeWidth: strokeWidth
     });
