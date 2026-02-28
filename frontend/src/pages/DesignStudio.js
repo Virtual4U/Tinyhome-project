@@ -169,7 +169,7 @@ const DesignStudio = ({ projectId }) => {
 
     const reader = new FileReader();
     reader.onload = (event) => {
-      fabric.Image.fromURL(event.target.result, (img) => {
+      FabricImage.fromURL(event.target.result, (img) => {
         img.scaleToWidth(300);
         img.set({ left: 100, top: 100 });
         canvas.add(img);
