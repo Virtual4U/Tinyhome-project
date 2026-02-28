@@ -136,7 +136,7 @@ const OverviewPage = ({ projectId }) => {
               <div className="p-2 bg-primary/10 rounded-lg">
                 <Calendar className="w-5 h-5 text-primary" />
               </div>
-              <span className="text-xs tracking-widest uppercase text-muted-foreground font-medium">Milestones</span>
+              <span className="text-xs tracking-widest uppercase text-muted-foreground font-medium">Build Phases</span>
             </div>
             <p className="text-4xl font-bold mb-2" data-testid="total-milestones">{stats.milestones.total}</p>
             <p className="text-sm text-muted-foreground">{stats.milestones.upcoming} upcoming</p>
