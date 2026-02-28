@@ -62,6 +62,7 @@ const ProjectLayout = () => {
     if (path === '/overview') return 'overview';
     if (path === '/timeline') return 'timeline';
     if (path === '/tasks') return 'tasks';
+    if (path === '/design') return 'design';
     if (path === '/resources') return 'resources';
     if (path === '/settings') return 'settings';
     return 'details';
