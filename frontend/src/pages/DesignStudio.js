@@ -96,35 +96,45 @@ const DesignStudio = ({ projectId }) => {
       canvas.isDrawingMode = false;
       canvas.selection = false;
       
-      const handleMouseDown = (e) => {
-        setIsDrawing(true);
-        const pointer = canvas.getPointer(e.e);
-        setDrawingPoints([{ x: pointer.x, y: pointer.y }]);
+      let isLocalDrawing = false;
+      let localPoints = [];
+
+      const handleMouseDown = (options) => {
+        isLocalDrawing = true;
+        const pointer = canvas.getPointer(options.e);
+        localPoints = [{ x: pointer.x, y: pointer.y }];
       };
 
-      const handleMouseMove = (e) => {
-        if (!isDrawing) return;
-        const pointer = canvas.getPointer(e.e);
-        setDrawingPoints(prev => [...prev, { x: pointer.x, y: pointer.y }]);
+      const handleMouseMove = (options) => {
+        if (!isLocalDrawing) return;
+        const pointer = canvas.getPointer(options.e);
+        localPoints.push({ x: pointer.x, y: pointer.y });
         
-        // Draw preview path
-        if (drawingPoints.length > 1) {
-          const tempPath = createSmoothPath(drawingPoints, strokeColor, strokeWidth);
-          canvas.add(tempPath);
-          canvas.renderAll();
-          canvas.remove(tempPath);
+        // Draw temporary preview
+        if (localPoints.length > 1) {
+          const lastSegment = localPoints.slice(-10); // Only show last 10 points for performance
+          const tempPath = createSmoothPath(lastSegment, strokeColor, strokeWidth);
+          if (tempPath) {
+            canvas.add(tempPath);
+            canvas.renderAll();
+            canvas.remove(tempPath);
+          }
         }
       };
 
       const handleMouseUp = () => {
-        if (drawingPoints.length > 2) {
-          const finalPath = createSmoothPath(drawingPoints, strokeColor, strokeWidth);
-          canvas.add(finalPath);
-          canvas.renderAll();
-          toast.success('Path created! Click "Edit Nodes" to modify.');
+        if (!isLocalDrawing) return;
+        isLocalDrawing = false;
+        
+        if (localPoints.length > 2) {
+          const finalPath = createSmoothPath(localPoints, strokeColor, strokeWidth);
+          if (finalPath) {
+            canvas.add(finalPath);
+            canvas.renderAll();
+            toast.success('Path created! Click "Edit Nodes" to modify.');
+          }
         }
-        setIsDrawing(false);
-        setDrawingPoints([]);
+        localPoints = [];
       };
 
       canvas.on('mouse:down', handleMouseDown);
@@ -140,7 +150,7 @@ const DesignStudio = ({ projectId }) => {
       canvas.isDrawingMode = false;
       canvas.selection = true;
     }
-  }, [selectedTool, canvas, isDrawing, drawingPoints, strokeColor, strokeWidth]);
+  }, [selectedTool, canvas, strokeColor, strokeWidth, smoothing, simplifyTolerance]);
 
   const createSmoothPath = (points, color, width) => {
     if (points.length < 2) return null;
