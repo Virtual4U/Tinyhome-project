@@ -53,8 +53,8 @@ const DetailsPage = ({ project, onUpdate }) => {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-3xl font-bold">Project Details</h2>
-          <p className="text-sm text-muted-foreground">View and manage your project information</p>
+          <h2 className="text-3xl font-bold">Build Details</h2>
+          <p className="text-sm text-muted-foreground">Manage your tiny home construction information</p>
         </div>
         {!isEditing ? (
           <Button data-testid="edit-details-btn" onClick={() => setIsEditing(true)}>
