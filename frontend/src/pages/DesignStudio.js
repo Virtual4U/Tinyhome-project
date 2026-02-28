@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { fabric } from 'fabric';
+import { Canvas, Rect, Circle, IText, Line, Image as FabricImage } from 'fabric';
 import { HexColorPicker } from 'react-colorful';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
