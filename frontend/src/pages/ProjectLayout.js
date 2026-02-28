@@ -84,9 +84,9 @@ const ProjectLayout = () => {
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">Project Ready</h1>
+              <h1 className="text-2xl font-bold tracking-tight">Tiny Home Builder</h1>
               <p className="text-xs text-muted-foreground tracking-widest uppercase mt-0.5">
-                {project?.name || 'Your Project'}
+                {project?.name || 'Your Build'}
               </p>
             </div>
             <div className="flex items-center gap-3">
