@@ -186,7 +186,7 @@ const ResourcesPage = ({ projectId }) => {
                 data-testid="notes-textarea"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Add your project notes here..."
+                placeholder="Add construction notes, material specs, measurements, ideas..."
                 rows={12}
                 className="w-full"
               />
