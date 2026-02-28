@@ -80,7 +80,7 @@ const DesignStudio = ({ projectId }) => {
     const canvasHeight = canvas.height;
 
     for (let i = 0; i < canvasWidth / gridSize; i++) {
-      canvas.add(new fabric.Line([i * gridSize, 0, i * gridSize, canvasHeight], {
+      canvas.add(new Line([i * gridSize, 0, i * gridSize, canvasHeight], {
         stroke: '#E5E5E5',
         strokeWidth: 1,
         selectable: false,
@@ -90,7 +90,7 @@ const DesignStudio = ({ projectId }) => {
     }
 
     for (let i = 0; i < canvasHeight / gridSize; i++) {
-      canvas.add(new fabric.Line([0, i * gridSize, canvasWidth, i * gridSize], {
+      canvas.add(new Line([0, i * gridSize, canvasWidth, i * gridSize], {
         stroke: '#E5E5E5',
         strokeWidth: 1,
         selectable: false,
