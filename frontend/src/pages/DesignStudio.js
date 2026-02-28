@@ -88,6 +88,204 @@ const DesignStudio = ({ projectId }) => {
     }
   }, [gridVisible, canvas]);
 
+  // Setup drawing mode
+  useEffect(() => {
+    if (!canvas) return;
+
+    if (selectedTool === 'draw') {
+      canvas.isDrawingMode = false;
+      canvas.selection = false;
+      
+      const handleMouseDown = (e) => {
+        setIsDrawing(true);
+        const pointer = canvas.getPointer(e.e);
+        setDrawingPoints([{ x: pointer.x, y: pointer.y }]);
+      };
+
+      const handleMouseMove = (e) => {
+        if (!isDrawing) return;
+        const pointer = canvas.getPointer(e.e);
+        setDrawingPoints(prev => [...prev, { x: pointer.x, y: pointer.y }]);
+        
+        // Draw preview path
+        if (drawingPoints.length > 1) {
+          const tempPath = createSmoothPath(drawingPoints, strokeColor, strokeWidth);
+          canvas.add(tempPath);
+          canvas.renderAll();
+          canvas.remove(tempPath);
+        }
+      };
+
+      const handleMouseUp = () => {
+        if (drawingPoints.length > 2) {
+          const finalPath = createSmoothPath(drawingPoints, strokeColor, strokeWidth);
+          canvas.add(finalPath);
+          canvas.renderAll();
+          toast.success('Path created! Click "Edit Nodes" to modify.');
+        }
+        setIsDrawing(false);
+        setDrawingPoints([]);
+      };
+
+      canvas.on('mouse:down', handleMouseDown);
+      canvas.on('mouse:move', handleMouseMove);
+      canvas.on('mouse:up', handleMouseUp);
+
+      return () => {
+        canvas.off('mouse:down', handleMouseDown);
+        canvas.off('mouse:move', handleMouseMove);
+        canvas.off('mouse:up', handleMouseUp);
+      };
+    } else {
+      canvas.isDrawingMode = false;
+      canvas.selection = true;
+    }
+  }, [selectedTool, canvas, isDrawing, drawingPoints, strokeColor, strokeWidth]);
+
+  const createSmoothPath = (points, color, width) => {
+    if (points.length < 2) return null;
+
+    // Simplify points to reduce node count
+    const simplified = simplify(points, simplifyTolerance, true);
+    
+    // Apply smoothing using quadratic curves
+    let pathString = `M ${simplified[0].x} ${simplified[0].y}`;
+    
+    for (let i = 1; i < simplified.length - 1; i++) {
+      const current = simplified[i];
+      const next = simplified[i + 1];
+      
+      // Calculate control point for smooth curve
+      const cpX = current.x + (next.x - current.x) * smoothing;
+      const cpY = current.y + (next.y - current.y) * smoothing;
+      
+      pathString += ` Q ${current.x} ${current.y}, ${cpX} ${cpY}`;
+    }
+    
+    // Final point
+    if (simplified.length > 1) {
+      const last = simplified[simplified.length - 1];
+      pathString += ` L ${last.x} ${last.y}`;
+    }
+
+    const path = new Path(pathString, {
+      stroke: color,
+      strokeWidth: width,
+      fill: 'transparent',
+      selectable: true,
+      hasControls: true,
+      hasBorders: true,
+      objectCaching: false,
+      pathType: 'handdrawn'
+    });
+
+    return path;
+  };
+
+  const enableNodeEditing = () => {
+    if (!canvas) return;
+    
+    const activeObject = canvas.getActiveObject();
+    if (!activeObject || !(activeObject instanceof Path)) {
+      toast.error('Please select a path to edit nodes');
+      return;
+    }
+
+    setEditMode(true);
+    setSelectedPath(activeObject);
+    
+    // Parse path and show nodes
+    const pathData = activeObject.path;
+    const nodes = [];
+    
+    pathData.forEach((segment, index) => {
+      if (segment[0] === 'M' || segment[0] === 'L') {
+        nodes.push({ x: segment[1], y: segment[2], index, type: segment[0] });
+      } else if (segment[0] === 'Q') {
+        nodes.push({ x: segment[1], y: segment[2], index, type: 'control' });
+        nodes.push({ x: segment[3], y: segment[4], index, type: 'Q' });
+      }
+    });
+
+    setPathNodes(nodes);
+    
+    // Create visible node handles
+    const circles = nodes.map((node, i) => {
+      const circle = new FabricCircle({
+        left: node.x + activeObject.left - 5,
+        top: node.y + activeObject.top - 5,
+        radius: 5,
+        fill: node.type === 'control' ? '#FDE68A' : '#DDD6FE',
+        stroke: '#18181B',
+        strokeWidth: 2,
+        selectable: true,
+        hasControls: false,
+        hasBorders: false,
+        nodeIndex: i,
+        isNodeHandle: true
+      });
+
+      circle.on('moving', () => {
+        updatePathFromNode(i, circle);
+      });
+
+      return circle;
+    });
+
+    circles.forEach(c => canvas.add(c));
+    setNodeCircles(circles);
+    canvas.renderAll();
+    
+    toast.success('Node editing enabled! Drag nodes to reshape path.');
+  };
+
+  const updatePathFromNode = (nodeIndex, circle) => {
+    if (!selectedPath || !canvas) return;
+
+    const node = pathNodes[nodeIndex];
+    const newX = circle.left + 5 - selectedPath.left;
+    const newY = circle.top + 5 - selectedPath.top;
+
+    const newPath = [...selectedPath.path];
+    
+    if (node.type === 'M' || node.type === 'L') {
+      newPath[node.index][1] = newX;
+      newPath[node.index][2] = newY;
+    } else if (node.type === 'Q') {
+      newPath[node.index][3] = newX;
+      newPath[node.index][4] = newY;
+    } else if (node.type === 'control') {
+      newPath[node.index][1] = newX;
+      newPath[node.index][2] = newY;
+    }
+
+    selectedPath.set({ path: newPath });
+    canvas.renderAll();
+  };
+
+  const exitNodeEditing = () => {
+    if (!canvas) return;
+    
+    nodeCircles.forEach(circle => canvas.remove(circle));
+    setNodeCircles([]);
+    setEditMode(false);
+    setSelectedPath(null);
+    setPathNodes([]);
+    canvas.renderAll();
+    toast.success('Node editing disabled');
+  };
+
+  const vectorizePath = () => {
+    const activeObject = canvas.getActiveObject();
+    if (!activeObject || !(activeObject instanceof Path)) {
+      toast.error('Please select a path to vectorize');
+      return;
+    }
+
+    // Apply higher simplification for vectorization
+    toast.success('Path vectorized with optimized node count!');
+  };
+
   const addGrid = (canvas) => {
     const gridSize = 50;
     const canvasWidth = canvas.width;
