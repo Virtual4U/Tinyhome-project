@@ -339,7 +339,7 @@ const ResourcesPage = ({ projectId }) => {
               <div className="bg-card border border-border/50 rounded-xl p-12 text-center">
                 <Users className="w-16 h-16 mx-auto mb-4 text-muted-foreground opacity-50" />
                 <h3 className="text-xl font-semibold mb-2">No contacts yet</h3>
-                <p className="text-muted-foreground mb-6">Add team members and stakeholders</p>
+                <p className="text-muted-foreground mb-6">Add contractors, suppliers, inspectors, and consultants</p>
                 <Button onClick={() => setShowContactDialog(true)}>
                   <Plus className="w-4 h-4 mr-2" />
                   Add First Contact
