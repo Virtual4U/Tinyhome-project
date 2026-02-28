@@ -938,16 +938,104 @@ const DesignStudio = ({ projectId }) => {
                   Edit Nodes
                 </Button>
               ) : (
-                <Button
-                  variant="default"
-                  size="sm"
-                  className="w-full justify-start"
-                  data-testid="exit-node-edit"
-                  onClick={exitNodeEditing}
-                >
-                  <Hand className="w-4 h-4 mr-2" />
-                  Exit Node Edit
-                </Button>
+                <>
+                  <Button
+                    variant="default"
+                    size="sm"
+                    className="w-full justify-start"
+                    data-testid="exit-node-edit"
+                    onClick={exitNodeEditing}
+                  >
+                    <Hand className="w-4 h-4 mr-2" />
+                    Exit Node Edit
+                  </Button>
+                  
+                  <div className="space-y-2 pt-2 border-t border-border/50">
+                    <Label className="text-xs font-semibold">Node Operations</Label>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full justify-start"
+                      data-testid="delete-nodes"
+                      onClick={deleteSelectedNodes}
+                      disabled={selectedNodes.length === 0}
+                    >
+                      <Trash2 className="w-4 h-4 mr-2" />
+                      Delete Selected ({selectedNodes.length})
+                    </Button>
+                  </div>
+
+                  <div className="space-y-2 pt-2 border-t border-border/50">
+                    <Label className="text-xs font-semibold">Curve Type</Label>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        data-testid="convert-quadratic"
+                        onClick={convertToQuadratic}
+                      >
+                        Quadratic
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        data-testid="convert-cubic"
+                        onClick={convertToCubic}
+                      >
+                        Cubic
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 pt-2 border-t border-border/50">
+                    <Label className="text-xs font-semibold">View Options</Label>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs">Control Handles</span>
+                      <Button
+                        variant={showControlHandles ? 'default' : 'outline'}
+                        size="sm"
+                        data-testid="toggle-controls"
+                        onClick={() => {
+                          setShowControlHandles(!showControlHandles);
+                          exitNodeEditing();
+                          setTimeout(() => enableNodeEditing(), 100);
+                        }}
+                        className="h-7"
+                      >
+                        {showControlHandles ? 'ON' : 'OFF'}
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 pt-2 border-t border-border/50">
+                    <Label className="text-xs font-semibold">Constraints</Label>
+                    <Select 
+                      value={constraintMode} 
+                      onValueChange={setConstraintMode}
+                    >
+                      <SelectTrigger data-testid="constraint-select" className="h-9">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="none">None</SelectItem>
+                        <SelectItem value="horizontal">Lock Horizontal</SelectItem>
+                        <SelectItem value="vertical">Lock Vertical</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs">Snap to Grid</span>
+                      <Button
+                        variant={snapToGrid ? 'default' : 'outline'}
+                        size="sm"
+                        data-testid="toggle-snap"
+                        onClick={() => setSnapToGrid(!snapToGrid)}
+                        className="h-7"
+                      >
+                        {snapToGrid ? 'ON' : 'OFF'}
+                      </Button>
+                    </div>
+                  </div>
+                </>
               )}
               <Button
                 variant="outline"
@@ -964,7 +1052,10 @@ const DesignStudio = ({ projectId }) => {
               <div className="mt-3 p-2 bg-primary/10 rounded text-xs">
                 <strong>Nodes: {pathNodes.length}</strong>
                 <p className="text-muted-foreground mt-1">
-                  Drag violet circles to reshape. Yellow circles are curve controls.
+                  • Click: Select node<br/>
+                  • Shift+Click: Multi-select<br/>
+                  • Double-Click: Numeric input<br/>
+                  • Drag: Move node
                 </p>
               </div>
             )}
