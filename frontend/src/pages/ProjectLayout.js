@@ -108,7 +108,7 @@ const ProjectLayout = () => {
           </div>
 
           <Tabs value={getCurrentTab()} onValueChange={handleTabChange} className="w-full">
-            <TabsList className="grid w-full grid-cols-5 lg:grid-cols-6">
+            <TabsList className="grid w-full grid-cols-6 lg:grid-cols-7">
               <TabsTrigger value="details" data-testid="details-tab" className="flex items-center gap-2">
                 <Info className="w-4 h-4" />
                 <span className="hidden sm:inline">Details</span>
@@ -124,6 +124,10 @@ const ProjectLayout = () => {
               <TabsTrigger value="tasks" data-testid="tasks-tab" className="flex items-center gap-2">
                 <CheckSquare className="w-4 h-4" />
                 <span className="hidden sm:inline">Tasks</span>
+              </TabsTrigger>
+              <TabsTrigger value="design" data-testid="design-tab" className="flex items-center gap-2">
+                <Palette className="w-4 h-4" />
+                <span className="hidden sm:inline">Design</span>
               </TabsTrigger>
               <TabsTrigger value="resources" data-testid="resources-tab" className="flex items-center gap-2">
                 <FolderOpen className="w-4 h-4" />
