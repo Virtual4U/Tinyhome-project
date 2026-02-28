@@ -58,38 +58,38 @@ const ProjectSetup = () => {
             <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-4">
               <FolderKanban className="w-8 h-8 text-primary" />
             </div>
-            <h1 className="text-3xl font-bold mb-2">Create Your Project</h1>
-            <p className="text-muted-foreground">Set up your dedicated workspace</p>
+            <h1 className="text-3xl font-bold mb-2">Create Your Tiny Home Build</h1>
+            <p className="text-muted-foreground">Set up your construction project details</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="project-name">Project Name *</Label>
+              <Label htmlFor="project-name">Build Name *</Label>
               <Input
                 id="project-name"
                 data-testid="setup-project-name-input"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="Enter your project name"
+                placeholder="e.g., Modern Tiny Home on Wheels"
                 required
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="project-description">Description</Label>
+              <Label htmlFor="project-description">Build Description</Label>
               <Textarea
                 id="project-description"
                 data-testid="setup-project-description-input"
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                placeholder="What is this project about?"
+                placeholder="Describe your tiny home vision, size, features, location..."
                 rows={4}
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="start-date">Start Date</Label>
+                <Label htmlFor="start-date">Construction Start</Label>
                 <Input
                   id="start-date"
                   data-testid="setup-start-date-input"
@@ -100,7 +100,7 @@ const ProjectSetup = () => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="end-date">Target End Date</Label>
+                <Label htmlFor="end-date">Target Completion</Label>
                 <Input
                   id="end-date"
                   data-testid="setup-end-date-input"
